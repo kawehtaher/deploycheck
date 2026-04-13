@@ -15,6 +15,7 @@
     "lint:fix": "eslint src/ --fix",
     "pretty": "prettier --check src/",
     "pretty:fix": "prettier --write src/",
+    "prettylintfix":"npm run pretty:fix && npm run lint:fix",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [

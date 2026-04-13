@@ -19,7 +19,7 @@ type GitHubCompareResponse = {
   files?: Array<{
     filename: string;
   }>;
-}
+};
 
 /**
  * Handles the get_release_diff tool invocation by resolving source/target refs
@@ -32,9 +32,7 @@ async function handleGetReleaseDiff(
   const sourceRef =
     (args.source_ref as string) || config.git?.staging_ref || "staging";
   const targetRef =
-    (args.target_ref as string) ||
-    config.git?.production_ref ||
-    "production";
+    (args.target_ref as string) || config.git?.production_ref || "production";
 
   try {
     const diff = await getReleaseDiff(config.ci.repo, sourceRef, targetRef);

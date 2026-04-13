@@ -3,14 +3,12 @@ import { resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 /**
  * TypeScript module resolution. When tsc compiles with "moduleResolution": "node16" or "nodenext", runtime imports resolve to .js files (the compiled output), not .ts source files.
- * TypeScript requires us to write the import path as it will exist after compilation.                                                                                                                                                                                                                                                                                                                                                                    
+ * TypeScript requires us to write the import path as it will exist after compilation.
  * So import { configSchema, DeployCheckConfig } from './schema.js' means: "at runtime, load ./schema.js" — which is what schema.ts compiles to.
  * TypeScript understands this and type-checks against schema.ts during compilation.
  * This is standard behavior for ESM-based TypeScript projects (which this is — "type": "module" in package.json).
  */
 import { configSchema, type DeployCheckConfig } from "./schema.js";
-
-
 
 function isNodeError(err: unknown): err is NodeJS.ErrnoException {
   return err instanceof Error && "code" in err;
@@ -53,10 +51,9 @@ export function loadConfig(configPath?: string): DeployCheckConfig {
       );
     }
     const message = err instanceof Error ? err.message : String(err);
-    throw new Error(
-      `Failed to read config file: ${path} — ${message}`,
-      { cause: err },
-    );
+    throw new Error(`Failed to read config file: ${path} — ${message}`, {
+      cause: err,
+    });
   }
 
   let parsed: unknown;

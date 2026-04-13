@@ -67,8 +67,7 @@ export function createGetCIStatusTool(config: DeployCheckConfig): ToolHandler {
       },
     },
 
-    handle: (args: Record<string, unknown>) =>
-      handleGetCIStatus(config, args),
+    handle: (args: Record<string, unknown>) => handleGetCIStatus(config, args),
   };
 }
 

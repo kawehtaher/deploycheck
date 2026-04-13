@@ -11,7 +11,7 @@ type GitLabPipeline = {
   web_url: string;
   created_at: string;
   source: string;
-}
+};
 
 /**
  * CI provider that queries GitLab CI/CD pipelines via the REST API.

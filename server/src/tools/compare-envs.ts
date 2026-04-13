@@ -3,9 +3,9 @@ import type { EnvComparison, ToolHandler, ToolResult } from "../types.js";
 import { checkEndpoint } from "./check-health.js";
 import { DockerHubProvider } from "../providers/registry/docker-hub.js";
 
-/** 
+/**
  * Validates source/target environment names and delegates to compareEnvironments.
- * 
+ *
  * @param config - The deployment configuration.
  * @param args - The arguments containing source and target environment names.
  * @returns A ToolResult with the comparison or an error message.
@@ -54,8 +54,8 @@ async function handle(
   }
 }
 
-/** 
- * Creates the compare_envs MCP tool, binding the given config to the handler.  
+/**
+ * Creates the compare_envs MCP tool, binding the given config to the handler.
  * @param config - The deployment configuration.
  * @returns A ToolHandler for the compare_envs tool.
  */
@@ -85,7 +85,7 @@ export function createCompareEnvsTool(config: DeployCheckConfig): ToolHandler {
   };
 }
 
-/** 
+/**
  * Fetches health and Docker tag data for both environments and returns a diff summary.
  * @param config - The deployment configuration.
  * @param sourceName - The name of the source environment.
@@ -142,7 +142,7 @@ export async function compareEnvironments(
   };
 }
 
-/** 
+/**
  * Retrieves the latest Docker image tag, returning null on failure.
  * @param registry - The DockerHubProvider instance.
  * @param image - The name of the Docker image.
@@ -159,7 +159,7 @@ async function fetchTag(
   }
 }
 
-/** 
+/**
  * Formats an EnvComparison into a human-readable ToolResult with status icons.
  * @param comp - The EnvComparison object containing the comparison results.
  * @returns A ToolResult with the formatted comparison.

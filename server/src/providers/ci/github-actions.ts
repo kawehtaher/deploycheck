@@ -11,13 +11,13 @@ type GitHubWorkflowRun = {
   head_branch: string;
   html_url: string;
   created_at: string;
-}
+};
 
 /** Envelope for the GET /repos/{owner}/{repo}/actions/runs endpoint. */
 type GitHubRunsResponse = {
   total_count: number;
   workflow_runs: GitHubWorkflowRun[];
-}
+};
 
 /**
  * CI provider that queries GitHub Actions workflow runs via the REST API.

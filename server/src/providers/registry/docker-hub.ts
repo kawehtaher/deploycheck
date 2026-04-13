@@ -7,13 +7,13 @@ type DockerHubTag = {
   name: string;
   last_updated: string;
   digest: string;
-}
+};
 
 /** Envelope for the GET /repositories/{namespace}/{repo}/tags endpoint. */
 type DockerHubTagsResponse = {
   count: number;
   results: DockerHubTag[];
-}
+};
 
 /**
  * Registry provider that queries Docker Hub for image tags via the v2 REST API.

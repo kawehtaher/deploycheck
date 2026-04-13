@@ -5,7 +5,7 @@ export type HealthCheckResult = {
   statusCode: number | null;
   responseTimeMs: number | null;
   error?: string;
-}
+};
 
 export type CIRun = {
   workflowName: string;
@@ -15,7 +15,7 @@ export type CIRun = {
   branch: string;
   link: string;
   createdAt: string;
-}
+};
 
 export interface CIProvider {
   getLatestRun(repo: string, branch: string): Promise<CIRun>;
@@ -35,7 +35,7 @@ export type EnvComparison = {
   targetTag: string | null;
   tagMatch: boolean;
   differences: string[];
-}
+};
 
 export type ReleaseDiff = {
   sourceRef: string;
@@ -48,7 +48,7 @@ export type ReleaseDiff = {
   }>;
   filesChanged: number;
   compareUrl: string;
-}
+};
 
 export type CheckSummary = {
   overallStatus: "READY" | "NOT READY" | "WARNINGS";
@@ -58,7 +58,7 @@ export type CheckSummary = {
   releaseDiff: ReleaseDiff | null;
   blockers: string[];
   warnings: string[];
-}
+};
 
 export type ToolDefinition = {
   name: string;
@@ -68,12 +68,12 @@ export type ToolDefinition = {
     properties: Record<string, unknown>;
     required?: string[];
   };
-}
+};
 
 export type ToolHandler = {
   definition: ToolDefinition;
   handle(args: Record<string, unknown>): Promise<ToolResult>;
-}
+};
 
 export type ToolResult = {
   [key: string]: unknown;
@@ -82,4 +82,4 @@ export type ToolResult = {
     text: string;
   }>;
   isError?: boolean;
-}
+};
